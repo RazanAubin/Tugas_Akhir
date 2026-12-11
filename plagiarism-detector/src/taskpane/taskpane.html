@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plagiarism Detector</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      padding: 16px;
+    }
+    .container {
+      max-width: 100%;
+    }
+    .header {
+      margin-bottom: 14px;
+    }
+    .header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a73e8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .card h3 {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      width: 100%;
+      background-color: #1a73e8;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: #1557b0;
+    }
+    .btn-primary:disabled {
+      background-color: #93c5fd;
+      cursor: not-allowed;
+    }
+    .error-msg {
+      color: #dc2626;
+      font-size: 12.5px;
+      margin-top: 8px;
+      display: none;
+    }
+    .result-item {
+      background: #f9fafb;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-left: 4px solid #43a047;
+    }
+    .result-item.high {
+      border-left-color: #e53935;
+    }
+    .result-item.medium {
+      border-left-color: #fb8c00;
+    }
+    .result-item.low-mid {
+      border-left-color: #f9a825;
+    }
+    .result-item.low {
+      border-left-color: #43a047;
+    }
+    .filename {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+    .similarity {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .result-item.high .similarity { color: #e53935; }
+    .result-item.medium .similarity { color: #fb8c00; }
+    .result-item.low-mid .similarity { color: #f9a825; }
+    .result-item.low .similarity { color: #43a047; }
+    .verdict {
+      font-size: 11.5px;
+      color: #4b5563;
+    }
+    .btn-export {
+      width: 100%;
+      margin-top: 8px;
+      background-color: #ffffff;
+      color: #1a73e8;
+      border: 1.5px solid #1a73e8;
+      border-radius: 7px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+    .btn-export:hover {
+      background-color: #eff6ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header bersih tanpa subjudul -->
+    <div class="header">
+      <h2>🔍 Plagiarism Detector</h2>
+    </div>
+
+    <!-- Kartu Analisis Dokumen Aktif bersih tanpa teks status -->
+    <div class="card">
+      <h3>Analisis Dokumen Aktif</h3>
+      <button id="btnAnalyze" class="btn-primary">Mulai Deteksi</button>
+      <div id="errorMsg" class="error-msg"></div>
+    </div>
+
+    <!-- Kartu Hasil Deteksi bersih tanpa kotak ringkasan biru -->
+    <div class="card" id="results" style="display: none;">
+      <h3>Hasil Deteksi</h3>
+      <div id="result-list"></div>
+      <button id="btnExport" class="btn-export">Ekspor Laporan PDF</button>
+    </div>
+  </div>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
