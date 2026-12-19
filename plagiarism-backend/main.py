@@ -5,8 +5,11 @@ Jalankan dengan: uvicorn main:app --host 127.0.0.1 --port 8000
 """
 
 import os
+import sys
 import pickle
+from pathlib import Path
 import numpy as np
+import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -17,9 +20,16 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 # ──────────────────────────────────────────────────────────
 
-INDEX_FILE = "data/index.pkl"
+# Lokasi indeks dibuat relatif terhadap folder aplikasi, bukan working directory.
+# Ini menjaga agar indeks tetap ditemukan ketika EXE dijalankan dari Windows Startup.
+BASE_DIR = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent
+)
+INDEX_FILE = BASE_DIR / "data" / "index.pkl"
 
-app = FastAPI(title="Plagiarism Detector API")
+app = FastAPI(title="Document Similarity Checker API")
 
 # CORS — izinkan add-in Word mengakses backend
 app.add_middleware(
@@ -122,13 +132,13 @@ def detect(req: DetectRequest):
         score = float(scores[idx])
 
         if score >= 0.8:
-            verdict = "Sangat Mirip — Indikasi kuat plagiarisme"
+            verdict = "Sangat Mirip — Perlu ditinjau lebih lanjut"
         elif score >= 0.5:
-            verdict = "Cukup Mirip — Perlu diperiksa"
+            verdict = "Cukup Mirip — Perlu diperiksa lebih lanjut"
         elif score >= 0.2:
-            verdict = "Sedikit Mirip — Kemungkinan kecil"
+            verdict = "Sedikit Mirip — Terdapat kemiripan terbatas"
         else:
-            verdict = "Tidak Mirip — Aman"
+            verdict = "Kemiripan Rendah — Tidak ditemukan kemiripan berarti"
 
         results.append({
             "filename": filenames[idx],
@@ -140,3 +150,7 @@ def detect(req: DetectRequest):
         "total_compared": index_data["total"],
         "results": results,
     }
+
+if __name__ == "__main__":
+    # Menjalankan server saat EXE hasil PyInstaller dieksekusi.
+    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="info")
