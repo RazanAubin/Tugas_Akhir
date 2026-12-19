@@ -178,7 +178,7 @@ function handleExportPDF() {
   doc.text("LAPORAN PEMERIKSAAN KEMIRIPAN", marginX, 30);
   doc.setFontSize(10);
   doc.setFont(undefined, "normal");
-  doc.text("Plagiarism Detector — Office Add-in (Offline, TF-IDF + Cosine Similarity)", marginX, 48);
+  doc.text("Pemeriksa Kemiripan Dokumen — Office Add-in (TF-IDF + Cosine Similarity, pemrosesan lokal)", marginX, 48);
 
   y = 95;
   doc.setTextColor(0, 0, 0);
@@ -290,7 +290,7 @@ function handleExportPDF() {
     doc.setFontSize(8);
     doc.setTextColor(120, 120, 120);
     doc.text(
-      "Dihasilkan oleh Plagiarism Detector (Offline) - Universitas Pembangunan Jaya",
+      "Dihasilkan oleh Pemeriksa Kemiripan Dokumen - Universitas Pembangunan Jaya",
       marginX,
       820
     );
