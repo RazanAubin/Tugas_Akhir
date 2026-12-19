@@ -175,7 +175,7 @@ function handleExportPDF() {
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(16);
   doc.setFont(undefined, "bold");
-  doc.text("LAPORAN DETEKSI PLAGIARISME", marginX, 30);
+  doc.text("LAPORAN PEMERIKSAAN KEMIRIPAN", marginX, 30);
   doc.setFontSize(10);
   doc.setFont(undefined, "normal");
   doc.text("Plagiarism Detector — Office Add-in (Offline, TF-IDF + Cosine Similarity)", marginX, 48);
@@ -223,7 +223,7 @@ function handleExportPDF() {
     bannerText  = "Terdeteksi kemiripan CUKUP TINGGI, perlu diperiksa lebih lanjut.";
   } else {
     bannerColor = [232, 245, 233];
-    bannerText  = "Tidak ditemukan indikasi plagiarisme yang signifikan.";
+    bannerText  = "Skor kemiripan rendah pada dokumen referensi yang dibandingkan.";
   }
   doc.setFillColor(...bannerColor);
   doc.rect(marginX, y, pageWidth - marginX * 2, 28, "F");
@@ -275,7 +275,7 @@ function handleExportPDF() {
 
     doc.setFont(undefined, "normal");
     doc.setTextColor(0, 0, 0);
-    let statusLabel = "Aman";
+    let statusLabel = "Kemiripan Rendah";
     if (r.similarity >= 80) statusLabel = "Sangat Mirip";
     else if (r.similarity >= 50) statusLabel = "Cukup Mirip";
     else if (r.similarity >= 20) statusLabel = "Sedikit Mirip";
@@ -298,7 +298,7 @@ function handleExportPDF() {
   }
 
   const safeDocName = lastDocName.replace(/\.[^/.]+$/, "").replace(/[\\/:*?"<>|]/g, "_");
-  doc.save(`Laporan_Plagiarisme_${safeDocName}.pdf`);
+  doc.save(`Laporan_Kemiripan_${safeDocName}.pdf`);
 }
 
 function setSimilarityColor(doc, value) {
